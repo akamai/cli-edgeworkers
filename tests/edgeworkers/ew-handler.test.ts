@@ -1800,7 +1800,9 @@ describe('ew handler tests', () => {
         stagingVersion: 10,
         stagingVersionLink: '/staging/link',
         productionVersion: 9,
-        productionVersionLink: '/prod/link'
+        productionVersionLink: '/prod/link',
+        environmentVersion: '2',
+        devTestVersionLink: '/devtest/link'
       }
     ];
 
@@ -1865,7 +1867,9 @@ describe('ew handler tests', () => {
             stagingVersion: 10,
             stagingVersionLink: '/staging/link',
             productionVersion: 9,
-            productionVersionLink: '/prod/link'
+            productionVersionLink: '/prod/link',
+            environmentVersion: '2',
+            devTestVersionLink: '/devtest/link'
           }]
         }
       );
