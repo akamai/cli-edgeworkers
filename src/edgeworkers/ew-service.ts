@@ -676,8 +676,9 @@ export function getReport(
     if (revisionIds.length > 10) {
       cliUtils.logAndExit(1, `ERROR: Invalid number of revision IDs (${revisionIds.length}). Allowed maximum is 10.`);
     } else {
+      const edgeWorkerId = ewId.split('-')[0];
       for (const revisionId of revisionIds) {
-        queryString += `&edgeWorkerRevision=${ewId}-${revisionId}`;
+        queryString += `&edgeWorkerRevision=${edgeWorkerId}-${revisionId}`;
       }
     }
   }
