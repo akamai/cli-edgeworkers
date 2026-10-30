@@ -63,7 +63,7 @@ describe('ew service tests', () => {
   });
 
   describe('getAvailableReports', () => {
-    const mockResponse = [{reportId: 1}, {reportId: 2}];
+    const mockResponse = [{reportId: 1}, {reportId: 3}, {reportId: 5}, {reportId: 6}];
     let getAvailableReportsSpy;
     beforeEach(() => {
       getAvailableReportsSpy = jest.spyOn(ewService, 'getAvailableReports');

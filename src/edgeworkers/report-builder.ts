@@ -221,21 +221,6 @@ function buildReportOne(report) {
   }
 }
 
-function buildReportTwo(report, executionEventHandlers: Array<string>) {
-  // execution time
-  const reportOutput = {};
-  const executionCategories: Record<string, Array<Execution>> = report.data[0].data;
-
-  for (const event of executionEventHandlers) {
-    reportOutput[event] = getExecutionAverages(executionCategories[event], 'execDuration');
-  }
-
-  // execution time has an additional property for init times
-  reportOutput['init'] = getExecutionAverages(executionCategories['init'], 'initDuration');
-
-  return reportOutput;
-}
-
 function buildReportThree(report) {
   // execution status
   let reportOutput = {};
@@ -269,17 +254,6 @@ function buildReportThree(report) {
     //add property for total errors
     reportOutput['errors'] = errors.invocations;
     reportOutput = formatCountRecord(reportOutput);
-  }
-  return reportOutput;
-}
-
-function buildReportFour(report, executionEventHandlers: Array<string>) {
-  // memory usage
-  const reportOutput = {};
-  const executionCategories: Record<string, Array<Execution>> = report.data[0].data;
-
-  for (const event of executionEventHandlers) {
-    reportOutput[event] = getExecutionAverages(executionCategories[event], 'memory');
   }
   return reportOutput;
 }
@@ -547,16 +521,8 @@ export function writeReportOutputToConsole(report, executionEventHandlers: Array
       reportOutput = buildReportOne(report);
       break;
     }
-    case 2: {
-      reportOutput = buildReportTwo(report, executionEventHandlers);
-      break;
-    }
     case 3: {
       reportOutput = buildReportThree(report);
-      break;
-    }
-    case 4: {
-      reportOutput = buildReportFour(report, executionEventHandlers);
       break;
     }
     case 5: {

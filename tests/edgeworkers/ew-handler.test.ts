@@ -1283,7 +1283,7 @@ describe('ew handler tests', () => {
       };
       mockSpinner.mockResolvedValue(reportResponse);
 
-      await ewHandler.getReport(4, '2025-09-19T20:54:57Z', '2025-12-19T21:41:38Z', '1234', [], [], false, [], [], 'STAGING');
+      await ewHandler.getReport(3, '2025-09-19T20:54:57Z', '2025-12-19T21:41:38Z', '1234', [], [], false, [], [], 'STAGING');
 
       expect(mockSpinner).toHaveBeenCalledWith(
         undefined,
@@ -2018,15 +2018,13 @@ describe('ew handler tests', () => {
       console.table = jest.fn();
     });
 
-    it('should filter out unavailable reports', async () => {
+    it('should filter out reports marked unavailable by the API', async () => {
       const mockReports = {
         reports: [
           {reportId: 1, name: 'Report 1'},
-          {reportId: 2, name: 'Report 2'},
           {
-            reportId: 4,
-            name: 'Memory usage by EdgeWorker ID and event handler',
-            description: 'Report ID 4 is deprecated. Use report ID 6 for memory usage.',
+            reportId: 3,
+            name: 'Report 3',
             unavailable: true
           },
           {reportId: 6, name: 'Memory usage report'}
@@ -2043,16 +2041,17 @@ describe('ew handler tests', () => {
       expect(mockLogWithBorder).toHaveBeenCalledWith('The following reports are available:');
       expect(console.table).toHaveBeenCalledWith([
         {ReportId: 1, ReportType: 'Report 1'},
-        {ReportId: 2, ReportType: 'Report 2'},
         {ReportId: 6, ReportType: 'Memory usage report'}
       ]);
     });
 
-    it('should display all reports when none are unavailable', async () => {
+    it('should display the reports returned by the API', async () => {
       const mockReports = {
         reports: [
           {reportId: 1, name: 'Report 1'},
-          {reportId: 2, name: 'Report 2'}
+          {reportId: 3, name: 'Report 3'},
+          {reportId: 5, name: 'Report 5'},
+          {reportId: 6, name: 'Report 6'}
         ]
       };
       mockSpinner.mockResolvedValue(mockReports);
@@ -2061,7 +2060,9 @@ describe('ew handler tests', () => {
 
       expect(console.table).toHaveBeenCalledWith([
         {ReportId: 1, ReportType: 'Report 1'},
-        {ReportId: 2, ReportType: 'Report 2'}
+        {ReportId: 3, ReportType: 'Report 3'},
+        {ReportId: 5, ReportType: 'Report 5'},
+        {ReportId: 6, ReportType: 'Report 6'}
       ]);
     });
 
@@ -2070,7 +2071,7 @@ describe('ew handler tests', () => {
       const mockReports = {
         reports: [
           {reportId: 1, name: 'Report 1'},
-          {reportId: 4, name: 'Deprecated report', unavailable: true},
+          {reportId: 3, name: 'Report 3', unavailable: true},
           {reportId: 6, name: 'Report 6'}
         ]
       };
