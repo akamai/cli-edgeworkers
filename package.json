@@ -29,11 +29,12 @@
     "console.table": "0.10.0",
     "crypto-js": "^4.2.0",
     "from-seconds": "^1.0.2",
-    "glob": "^13.0.6",
+    "glob": "^14.0.2",
     "ini": "^3.0.1",
     "inquirer": "^12.9.6",
     "is-valid-domain": "^0.1.5",
     "jwt-decode": "^3.1.2",
+    "minimatch": "^11.0.1",
     "readline-sync": "^1.4.10",
     "sha256-file": "^1.0.0",
     "table-layout": "^4.1.1",
@@ -73,6 +74,8 @@
     "typescript-eslint": "^8.65.0"
   },
   "overrides": {
+    "deepmerge": "4.1.1",
+    "minimatch": "$minimatch",
     "pre-commit": {
       "cross-spawn": "^6.0.6"
     }
