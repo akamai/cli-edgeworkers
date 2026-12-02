@@ -109,13 +109,12 @@ export function buildTarball(
   const files = globSync('**/*', { cwd: codeWorkingDirectory });
 
   // tar files together with no directory structure (ie: tar czvf ../helloworld.tgz *)
-  tar.c(
+  tar.createSync(
     {
       gzip: true,
       portable: true,
       file: tarballPath,
       cwd: codeWorkingDirectory,
-      sync: true,
     },
     files
   );
