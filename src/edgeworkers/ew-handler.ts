@@ -6,7 +6,7 @@ import {ewJsonOutput, validateTarballLocally, buildTarball, determineTarballDown
 import * as readline from 'readline-sync';
 import * as chrono from 'chrono-node';
 
-import CryptoJS from 'crypto-js';
+import { randomBytes } from 'node:crypto';
 import {askYesNoQuestion} from '../utils/cli-utils';
 import {writeReportOutputToConsole} from './report-builder';
 const groupColumnsToKeep = ['groupId', 'groupName', 'capabilities'];
@@ -1693,9 +1693,7 @@ export async function createAuthToken(
 }
 
 export async function generateRandomSecretKey(length: number) {
-  const randomToken = CryptoJS.lib.WordArray.random(length).toString(
-    CryptoJS.enc.Hex
-  );
+  const randomToken = randomBytes(length).toString('hex');
   const secretToken = `Secret: ${randomToken}`;
   const msg =
     'The following secret can be used to generate auth token or be used in the variable "PMUSER_EW_DEBUG_KEY" in the property.\n ' +

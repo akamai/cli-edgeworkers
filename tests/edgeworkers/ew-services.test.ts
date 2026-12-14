@@ -63,7 +63,7 @@ describe('ew service tests', () => {
   });
 
   describe('getAvailableReports', () => {
-    const mockResponse = [{reportId: 1}, {reportId: 2}];
+    const mockResponse = [{reportId: 1}, {reportId: 3}, {reportId: 5}, {reportId: 6}];
     let getAvailableReportsSpy;
     beforeEach(() => {
       getAvailableReportsSpy = jest.spyOn(ewService, 'getAvailableReports');
@@ -253,6 +253,29 @@ describe('ew service tests', () => {
       );
 
       expect(getReportSpy).toHaveBeenCalled();
+      expect(res).toEqual(mockResponse);
+    });
+
+    it('should filter by version and revision IDs without including the version in edgeWorkerRevision', async () => {
+      const versionedEwId = `${ewId}-0.3`;
+      getJsonSpy.mockResolvedValue({body: mockResponse});
+
+      const res = await ewService.getReport(
+        reportId,
+        versionedEwId,
+        start,
+        [],
+        [],
+        undefined,
+        false,
+        [],
+        ['3-4', '3-5']
+      );
+
+      expect(getJsonSpy).toHaveBeenCalledWith(
+        `${ewService.EDGEWORKERS_API_BASE}/reports/${reportId}?start=${start}&edgeWorker=${versionedEwId}&edgeWorkerRevision=${ewId}-3-4&edgeWorkerRevision=${ewId}-3-5`,
+        defaultTimeout
+      );
       expect(res).toEqual(mockResponse);
     });
 
